@@ -15,3 +15,6 @@ public/videos/
 
 # Índice de busca copiado pelo postbuild
 public/pagefind/
+
+# No VPS os vídeos ficam em /var/www/guia-gtep/videos (servidos pelo nginx)
+/videos/
