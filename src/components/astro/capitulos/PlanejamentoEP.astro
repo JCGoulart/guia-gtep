@@ -1,0 +1,82 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import InfoCard from '@/components/astro/content/InfoCard.astro'
+import VideoPlayer from '@/components/astro/content/VideoPlayer.astro'
+
+const principios = [
+  { title: 'Centralidade dos Processos de Trabalho', text: 'A formação deve partir das questões, problemas e dificuldades reais que emergem do dia a dia da gestão e do provimento de serviços.' },
+  { title: 'Interdisciplinaridade', text: 'Rejeita a fragmentação e a hierarquização do conhecimento. Busca uma compreensão integral das situações vividas pelos usuários, reconhecendo que a realidade social não pode ser apreendida por disciplinas isoladas, mas sim pelo diálogo e complementaridade entre diferentes áreas do saber.' },
+  { title: 'Aprendizagem Significativa', text: 'O processo educativo só é efetivo quando faz sentido para o trabalhador, ocorrendo por meio da mobilização de seus saberes e experiências prévias. Novos conhecimentos são "ancorados" em vivências reais e nas especificidades dos contextos locais e regionais para promover mudanças concretas.' },
+  { title: 'Historicidade', text: 'As ações formativas devem considerar o SUAS dentro do contexto social e político do país, se desvinculando de abordagens puramente técnicas ou pragmáticas, exigindo que a capacitação abarque questões filosóficas, científicas e ético-políticas.' },
+  { title: 'Desenvolvimento de Competências para o SUAS', text: 'A política supera a visão de "treinamento" voltado apenas para habilidades técnicas. Ela foca na competência socioprofissional em três dimensões integradas: técnica (habilidades), ética e política (conhecimentos e atitudes).' },
+]
+---
+<div id="planejamento-ep" class="mb-4 animate-on-scroll">
+  <SectionHeader title="10. Planejamento da Educação Permanente" number="Bloco 4" accent="pink" />
+
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>Conforme a PNEP, para o planejamento e oferta das ações de formação e capacitação os municípios devem:</p>
+    <ul class="list-disc pl-6 space-y-1">
+      <li>Elaborar diagnósticos de necessidades de formação e capacitação;</li>
+      <li>Desenhar planos de cursos e matrizes pedagógicas;</li>
+      <li>Pactuar e validar conteúdos;</li>
+      <li>Disseminar conteúdos produzidos e sistematizados;</li>
+      <li>Capacitar os integrantes da rede socioassistencial do SUAS.</li>
+    </ul>
+    <p>As ações de formação e capacitação da Educação Permanente destinam-se aos trabalhadores do SUAS com Ensino Fundamental, Médio e Superior que atuam na rede socioassistencial governamental e privada, independente do tipo de vínculo de trabalho e/ou tempo de serviço, assim como aos gestores e conselheiros em exercício de suas competências e responsabilidades.</p>
+    <p>Devem ser planejadas, formatadas e ofertadas por meio de percursos formativos, para atender as necessidades de qualificação e desenvolvimento de competências profissionais para a função e atividades do trabalhador.</p>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Perspectiva político-pedagógica</h3>
+  <div class="md:flex md:items-start md:gap-8">
+    <div class="flex-1 space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>A Educação Permanente induz uma postura crítica nos trabalhadores, garantindo que sejam sujeitos da transformação da realidade socioassistencial, permitindo que modifiquem processos de trabalho, alterem a cultura organizacional, com novos protocolos de intervenção qualificada. Não se limita a "treinamentos" técnicos, mas busca promover a autonomia e a responsabilidade das equipes para a construção de soluções compartilhadas no cotidiano laboral.</p>
+      <p>Assim, a perspectiva político-pedagógica está pautada nos cinco princípios a seguir.</p>
+    </div>
+    <VideoPlayer
+      src="/videos/papel-da-educacao-permanente.mp4"
+      poster="/images/posters/papel-da-educacao-permanente.jpg"
+      title="O papel da Educação Permanente no SUAS"
+      duration="1 min 31 s"
+      orientation="portrait"
+      class="mt-6 md:mt-0 md:w-64 md:flex-shrink-0"
+    />
+  </div>
+
+  <ol class="mt-8 space-y-3">
+    {principios.map((p, i) => (
+      <li class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/40">
+        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-pink-600 text-sm font-bold text-white">{i + 1}</span>
+        <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"><strong class="block text-base text-slate-800 dark:text-slate-200">{p.title}</strong>{p.text}</p>
+      </li>
+    ))}
+  </ol>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Percursos Formativos</h3>
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>Os <strong>percursos formativos</strong> são conjuntos organizados de ações de capacitação e formação, que correspondem ao conceito de trilhas de aprendizagem. Eles representam uma forma de desenvolvimento de competências profissionais em que o caminho trilhado pelo participante resulta da combinação entre suas próprias necessidades e aspirações e as necessidades do contexto organizacional em que atua.</p>
+    <p>Os percursos formativos buscam superar o caráter fragmentado e descontínuo das capacitações tradicionais, passando para um plano global de qualificação. Um ponto central é que os percursos trilhados pelo trabalhador devem ser registrados desde o seu ingresso no sistema e devem ser considerados para a sua progressão funcional.</p>
+    <p><strong>Os percursos são:</strong></p>
+  </div>
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <InfoCard title="Gestão do SUAS" accent="blue">
+      <div class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <p>Produção de mecanismos que permitam o aprimoramento dos fluxos de informação e dos processos de tomada de decisão, para facilitar o acesso dos usuários aos serviços e benefícios, bem como fortaleçam os espaços de deliberação e gestão participativa.</p>
+        <p>Objetiva a formação de uma visão de totalidade acerca dos direitos socioassistenciais e da proteção social.</p>
+      </div>
+    </InfoCard>
+    <InfoCard title="Serviços e Benefícios Socioassistenciais" accent="green">
+      <div class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <p>Desenvolvimento de competências para a prestação de serviços e benefícios.</p>
+        <p>Envolve competências individuais relacionadas ao desempenho das funções dos profissionais nas Equipes de Referência e nas atividades de apoio.</p>
+        <p>Também está centrada na articulação dessas competências individuais para resolver problemas e atingir objetivos comuns das equipes.</p>
+      </div>
+    </InfoCard>
+    <InfoCard title="Controle Social do SUAS" accent="purple">
+      <div class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <p>É a participação democrática da sociedade civil na gestão das políticas públicas, que no caso do SUAS se dá pela atuação dos conselhos Municipais, Estaduais e Nacional de Assistência Social no acompanhamento e fiscalização da execução da política quanto aos princípios, diretrizes e objetivos.</p>
+        <p>Essas competências são focadas no fortalecimento da função de controle social do Sistema Único de Assistência Social (SUAS).</p>
+      </div>
+    </InfoCard>
+  </div>
+</div>

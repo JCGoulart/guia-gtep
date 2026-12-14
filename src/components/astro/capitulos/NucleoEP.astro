@@ -1,0 +1,62 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import DocLinks from '@/components/astro/content/DocLinks.astro'
+import { modelosNucleoLinks } from '@/data/referencias'
+
+const instituicao = [
+  { quem: 'Pela União', nucleo: 'Núcleo Nacional de Educação Permanente do SUAS' },
+  { quem: 'Pelos estados', nucleo: 'Núcleos Estaduais de Educação Permanente do SUAS' },
+  { quem: 'Pela ação conjunta de dois ou mais estados', nucleo: 'Núcleos Regionais de Educação Permanente do SUAS' },
+  { quem: 'Por um município', nucleo: 'Núcleo Municipal de Educação Permanente do SUAS' },
+  { quem: 'Pela ação conjunta de dois ou mais municípios', nucleo: 'Núcleo Loco-regional de Educação Permanente do SUAS' },
+]
+---
+<div id="nucleo-ep" class="mb-4 animate-on-scroll">
+  <SectionHeader title="9. Núcleo de Educação Permanente" number="Bloco 3" subtitle="Arranjos democráticos e participativos — B" accent="cyan" />
+
+  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">É um espaço de decisões democráticas e participativas por meio de colegiado, destinado à formação e capacitação dos trabalhadores, gestores e conselheiros da rede socioassistencial. Seu objetivo principal é descentralizar a realização de diagnósticos de necessidades de qualificação e de formação, bem como sua oferta e implementação.</p>
+
+  <DocLinks heading="Modelos" items={modelosNucleoLinks} class="mt-8" />
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Quem deve compor</h3>
+  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">Gestores, trabalhadores, usuários do SUAS, entidades socioassistenciais, instituições de ensino superior ou pesquisadores da área, dentre outros considerados relevantes para a pauta.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Como são instituídos</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-cyan-600 text-white">
+        <tr><th scope="col" class="px-4 py-3 font-semibold">Instituído</th><th scope="col" class="px-4 py-3 font-semibold">Núcleo</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+        {instituicao.map((r) => (
+          <tr class="bg-white dark:bg-slate-800">
+            <th scope="row" class="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">{r.quem}</th>
+            <td class="px-4 py-3 text-slate-700 dark:text-slate-300">{r.nucleo}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">A composição típica pode incluir</h3>
+  <ul class="list-disc pl-6 space-y-1 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <li>Representantes de organização de trabalhadores do SUAS</li>
+    <li>Representantes de organização de usuários do SUAS</li>
+    <li>Representantes das entidades de assistência social (rede socioassistencial privada)</li>
+    <li>Profissionais, pesquisadores, professores de instituições de ensino superior</li>
+    <li>Servidores da área da gestão do trabalho e educação permanente, PSB e PSE</li>
+    <li>Outros representantes considerados relevantes, a convite da gestão municipal</li>
+  </ul>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Principais funções</h3>
+  <ul class="list-disc pl-6 space-y-1 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <li>Assessoramento ao órgão gestor do SUAS, propondo alternativas e soluções às equipes responsáveis pela Gestão do Trabalho;</li>
+    <li>Produção e trocas de conhecimentos entre os diferentes sujeitos envolvidos na implementação do SUAS;</li>
+    <li>Problematização do saber e da experiência, a partir do trabalho socioassistencial executado;</li>
+    <li>Elaboração de diagnósticos de necessidades de qualificação dos trabalhadores;</li>
+    <li>Auxiliar a construção, aprovar, monitorar e avaliar a execução das ações propostas de formação e capacitação no território;</li>
+    <li>Socialização e disseminação das informações e conhecimentos produzidos, por meio de fóruns, jornadas, seminários...</li>
+    <li>Organização de observatórios de práticas profissionais;</li>
+    <li>Validação de certificados de ações de formação e capacitação adquiridos, analisando a compatibilidade didático-pedagógica e os conteúdos trabalhados.</li>
+  </ul>
+</div>

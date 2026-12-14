@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Sidebar from '@/components/astro/layout/Sidebar.astro'
+import ScrollToTop from '@/components/react/layout/ScrollToTop'
+import BlockAccordion from '@/components/react/layout/BlockAccordion'
+import { WelcomeModal } from '@/components/react/layout/WelcomeModal'
+import { BLOCK_ACCENTS } from '@/lib/constants'
+
+import Capa from '@/components/astro/capitulos/Capa.astro'
+import Expediente from '@/components/astro/capitulos/Expediente.astro'
+import Sumario from '@/components/astro/capitulos/Sumario.astro'
+import Apresentacao from '@/components/astro/capitulos/Apresentacao.astro'
+import Introducao from '@/components/astro/capitulos/Introducao.astro'
+import OQueEEP from '@/components/astro/capitulos/OQueEEP.astro'
+import MarcosLegais from '@/components/astro/capitulos/MarcosLegais.astro'
+import EstruturarGTEP from '@/components/astro/capitulos/EstruturarGTEP.astro'
+import ModeloNormativa from '@/components/astro/capitulos/ModeloNormativa.astro'
+import NiveisImplementacao from '@/components/astro/capitulos/NiveisImplementacao.astro'
+import MesaNegociacao from '@/components/astro/capitulos/MesaNegociacao.astro'
+import NucleoEP from '@/components/astro/capitulos/NucleoEP.astro'
+import PlanejamentoEP from '@/components/astro/capitulos/PlanejamentoEP.astro'
+import TiposCapacitacao from '@/components/astro/capitulos/TiposCapacitacao.astro'
+import PlanoEP from '@/components/astro/capitulos/PlanoEP.astro'
+import ConsideracoesFinais from '@/components/astro/capitulos/ConsideracoesFinais.astro'
+import FAQ from '@/components/astro/capitulos/FAQ.astro'
+import Contatos from '@/components/astro/capitulos/Contatos.astro'
+import ContraCapa from '@/components/astro/capitulos/ContraCapa.astro'
+
+const b = BLOCK_ACCENTS
+---
+<BaseLayout>
+  <Sidebar />
+  <ScrollToTop client:idle />
+  <BlockAccordion client:idle />
+  <WelcomeModal client:load />
+
+  <div id="main-content" class="max-w-4xl mx-auto my-8 px-4 md:px-8 space-y-4 md:space-y-6" data-pagefind-body>
+    <Capa />
+    <Expediente />
+    <Sumario />
+    <Apresentacao />
+
+    <div class="flex justify-center no-print">
+      <button id="toggle-all-blocks" class="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors max-md:min-h-[44px] max-md:py-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>
+        Recolher todos
+      </button>
+    </div>
+
+    <div data-block-group="bloco-1">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full" style={`background-color: ${b.gestao.hex}`}></div>
+          <span class={`text-xs font-bold ${b.gestao.color} uppercase tracking-widest`}>Bloco 1 — Fundamentos</span>
+        </div>
+      </div>
+      <div data-block-content="bloco-1" class="space-y-6">
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.gestao.border} transition-all hover:shadow-lg`}>
+          <Introducao />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.gestao.border} transition-all hover:shadow-lg`}>
+          <OQueEEP />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.gestao.border} transition-all hover:shadow-lg`}>
+          <MarcosLegais />
+        </section>
+      </div>
+    </div>
+
+    <div data-block-group="bloco-2">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full" style={`background-color: ${b.planejamento.hex}`}></div>
+          <span class={`text-xs font-bold ${b.planejamento.color} uppercase tracking-widest`}>Bloco 2 — Estruturação</span>
+        </div>
+      </div>
+      <div data-block-content="bloco-2" class="space-y-6">
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.planejamento.border} transition-all hover:shadow-lg`}>
+          <EstruturarGTEP />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.planejamento.border} transition-all hover:shadow-lg`}>
+          <ModeloNormativa />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.planejamento.border} transition-all hover:shadow-lg`}>
+          <NiveisImplementacao />
+        </section>
+      </div>
+    </div>
+
+    <div data-block-group="bloco-3">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full" style={`background-color: ${b.reprogramacao.hex}`}></div>
+          <span class={`text-xs font-bold ${b.reprogramacao.color} uppercase tracking-widest`}>Bloco 3 — Arranjos Participativos</span>
+        </div>
+      </div>
+      <div data-block-content="bloco-3" class="space-y-6">
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.reprogramacao.border} transition-all hover:shadow-lg`}>
+          <MesaNegociacao />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.reprogramacao.border} transition-all hover:shadow-lg`}>
+          <NucleoEP />
+        </section>
+      </div>
+    </div>
+
+    <div data-block-group="bloco-4">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full" style={`background-color: ${b.controle.hex}`}></div>
+          <span class={`text-xs font-bold ${b.controle.color} uppercase tracking-widest`}>Bloco 4 — Educação Permanente na Prática</span>
+        </div>
+      </div>
+      <div data-block-content="bloco-4" class="space-y-6">
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.controle.border} transition-all hover:shadow-lg`}>
+          <PlanejamentoEP />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.controle.border} transition-all hover:shadow-lg`}>
+          <TiposCapacitacao />
+        </section>
+        <section class={`bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none border-l-4 ${b.controle.border} transition-all hover:shadow-lg`}>
+          <PlanoEP />
+        </section>
+      </div>
+    </div>
+
+    <section class="bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none transition-all hover:shadow-lg">
+      <ConsideracoesFinais />
+    </section>
+
+    <section class="bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none transition-all hover:shadow-lg">
+      <FAQ />
+    </section>
+
+    <section class="bg-white dark:bg-slate-800 shadow-md rounded-xl p-6 md:p-10 print:shadow-none print:rounded-none transition-all hover:shadow-lg">
+      <Contatos />
+    </section>
+
+    <section class="bg-white dark:bg-slate-800 shadow-md rounded-xl p-0 overflow-hidden print:shadow-none print:rounded-none">
+      <ContraCapa />
+    </section>
+  </div>
+</BaseLayout>

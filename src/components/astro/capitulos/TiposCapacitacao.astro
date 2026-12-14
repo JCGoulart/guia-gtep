@@ -1,0 +1,111 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+
+const sim = '<svg class="mx-auto h-5 w-5 text-institucional-green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg>'
+const nao = '<span class="text-slate-400" role="img" aria-label="Não">—</span>'
+
+const competencias = [
+  { grupo: 'Capacitação', linhas: [
+    { nome: 'Capacitações Introdutórias', uniao: true, estados: true, municipios: true },
+    { nome: 'Capacitações de Atualização', uniao: true, estados: true, municipios: true },
+    { nome: 'Supervisão Técnica', uniao: true, estados: true, municipios: true },
+  ] },
+  { grupo: 'Formação', linhas: [
+    { nome: 'Cursos de Aperfeiçoamento', uniao: true, estados: true, municipios: true },
+    { nome: 'Cursos de Especialização', uniao: true, estados: true, municipios: false },
+    { nome: 'Mestrado', uniao: true, estados: false, municipios: false },
+  ] },
+]
+
+const capacitacao = [
+  { title: 'Introdutória', carga: 'Carga horária de 20 a 40 horas', paragrafos: [
+    'Promover o nivelamento de competências basilares ao desenvolvimento comum dos três percursos do trabalho no SUAS ou ao desenvolvimento específico de cada uma delas.',
+  ] },
+  { title: 'Atualização', carga: 'Carga horária de 40 a 100 horas', paragrafos: [
+    'Atualizar e manter as competências necessárias no SUAS.',
+    'Apesar das diferenças de formação, é possível ter ações de capacitação específicas, ou capacitações comuns se forem mais adequadas para desenvolver as competências necessárias.',
+  ] },
+  { title: 'Supervisão Técnica', carga: 'Mínimo de 04 horas mensais, com periodicidade preferencialmente quinzenal, por um período mínimo de 06 meses', paragrafos: [
+    'Ações de capacitação em serviço para apoiar as equipes na gestão do SUAS e na prestação de serviços socioassistenciais.',
+    'Deve incluir profissionais de diferentes funções e formações, promovendo a reflexão sobre problemas de trabalho para desenvolver soluções e melhorias nas práticas profissionais. O supervisor pode ser interno (trabalhador da assistência social, preferencialmente efetivo, com mais de 5 anos de experiência) ou externo (especialista com expertise no tema demandado pela equipe).',
+    'A implementação deve seguir um ciclo estruturado, realizando as etapas: preparação, partindo de diagnósticos prévios, definindo cronograma, o projeto pedagógico e as ações; realização, com estratégias educativas (oficinas temáticas, seminários, jornadas) articuladas com o tema central e encontros de supervisão para debater a prática e os fluxos de trabalho; e conclusão, avaliação dos resultados, certificação, relatórios para memória de trabalho.',
+  ] },
+]
+
+const formacao = [
+  { title: 'Técnica - Nível Médio', carga: 'Mínimo de 1.800 horas/aula', paragrafos: [
+    'Trabalhadores de nível médio, com a finalidade de qualificá-los nas competências necessárias e essenciais ao desenvolvimento das atividades de apoio ao provimento dos serviços e benefícios socioassistenciais.',
+  ] },
+  { title: 'Aperfeiçoamento', carga: 'Carga horária de 180 horas/aula', paragrafos: [
+    'Destinadas, exclusivamente, a trabalhadores e conselheiros portadores de diploma de Graduação.',
+    'Têm por finalidade gerar, aprimorar e aperfeiçoar as competências necessárias e essenciais ao desenvolvimento das três funções do trabalho no SUAS ou ao desenvolvimento específico de cada uma delas.',
+  ] },
+  { title: 'Especialização', carga: 'Carga horária mínima de 360 horas/aula', paragrafos: [
+    'Destina-se exclusivamente a trabalhadores e conselheiros portadores de diploma de Ensino Superior.',
+    'Sob essa denominação poderão ser concebidas, ofertadas e realizadas ações de formação com a finalidade de permitir o aprofundamento dos profissionais e a elaboração de pesquisas em uma área específica do conhecimento, assim como a geração de novas competências para o SUAS.',
+  ] },
+  { title: 'Mestrado', carga: 'Carga horária de longa duração (cerca de 2 anos de curso)', paragrafos: [
+    'Destina-se exclusivamente a trabalhadores e conselheiros portadores de diploma de Ensino Superior.',
+    'Tem por finalidade a realização de estudos aprofundados e a elaboração de pesquisas direcionadas a investigar e a responder a questões e problemáticas que digam respeito ao cotidiano e aos desafios do trabalho e da intervenção profissional no SUAS.',
+  ] },
+]
+---
+<div id="tipos-capacitacao" class="mb-4 animate-on-scroll">
+  <SectionHeader title="11. Tipos de Capacitação e Formação" number="Bloco 4" accent="pink" />
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mb-4">Competências dos entes</h3>
+  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+    <table class="w-full text-xs md:text-sm">
+      <thead class="bg-pink-700 text-white">
+        <tr>
+          <th scope="col" class="px-3 md:px-4 py-3 text-left font-semibold">Ação</th>
+          <th scope="col" class="px-1.5 md:px-4 py-3 text-center font-semibold">União</th>
+          <th scope="col" class="px-1.5 md:px-4 py-3 text-center font-semibold">Estados</th>
+          <th scope="col" class="px-1.5 md:px-4 py-3 text-center font-semibold">Municípios</th>
+        </tr>
+      </thead>
+      {competencias.map((g) => (
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+          <tr class="bg-slate-100 dark:bg-slate-900/60">
+            <th scope="colgroup" colspan="4" class="px-4 py-2 text-left text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">{g.grupo}</th>
+          </tr>
+          {g.linhas.map((l) => (
+            <tr class="bg-white dark:bg-slate-800">
+              <th scope="row" class="px-3 md:px-4 py-3 text-left font-medium text-slate-800 dark:text-slate-200">{l.nome}</th>
+              <td class="px-1.5 md:px-4 py-3 text-center" set:html={l.uniao ? sim : nao} />
+              <td class="px-1.5 md:px-4 py-3 text-center" set:html={l.estados ? sim : nao} />
+              <td class="px-1.5 md:px-4 py-3 text-center" set:html={l.municipios ? sim : nao} />
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-2">Ações de Capacitação</h3>
+  <p class="mb-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">Destinadas para trabalhadores, gestores e conselheiros de qualquer nível de formação.</p>
+  <div class="space-y-4">
+    {capacitacao.map((t) => (
+      <article class="rounded-xl border border-l-4 border-slate-200 border-l-institucional-blue bg-white p-5 dark:border-slate-700 dark:border-l-institucional-blue dark:bg-slate-800">
+        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200">{t.title}</h4>
+        <p class="mt-1 inline-block rounded-full bg-institucional-lightBlue px-3 py-1 text-xs font-semibold text-institucional-blue">{t.carga}</p>
+        <div class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {t.paragrafos.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Ações de Formação</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {formacao.map((t) => (
+      <article class="rounded-xl border border-l-4 border-slate-200 border-l-institucional-green bg-white p-5 dark:border-slate-700 dark:border-l-institucional-green dark:bg-slate-800">
+        <h4 class="text-lg font-bold text-slate-800 dark:text-slate-200">{t.title}</h4>
+        <p class="mt-1 inline-block rounded-full bg-institucional-lightGreen px-3 py-1 text-xs font-semibold text-institucional-green">{t.carga}</p>
+        <div class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {t.paragrafos.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,28 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import { CONTATO } from '@/data/referencias'
+---
+<div id="contatos" class="animate-on-scroll">
+  <SectionHeader title="15. Contatos" />
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <a href={`mailto:${CONTATO.email}`} class="group flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 transition hover:border-institucional-blue hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/40">
+      <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-institucional-blue text-white">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </span>
+      <span>
+        <strong class="block text-slate-800 dark:text-slate-200">E-mail</strong>
+        <span class="break-all text-sm text-institucional-blue underline">{CONTATO.email}</span>
+      </span>
+    </a>
+    <a href={CONTATO.materiaisApoio} target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 transition hover:border-institucional-green hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/40">
+      <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-institucional-green text-white">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </span>
+      <span>
+        <strong class="block text-slate-800 dark:text-slate-200">Materiais de apoio</strong>
+        <span class="text-sm text-slate-600 dark:text-slate-400">Pasta com documentos e modelos da Educação Permanente</span>
+        <span class="hidden break-all text-xs print:block">{CONTATO.materiaisApoio}</span>
+      </span>
+    </a>
+  </div>
+</div>

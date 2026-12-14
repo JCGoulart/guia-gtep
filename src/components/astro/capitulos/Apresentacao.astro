@@ -1,0 +1,65 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import Timeline, { type TimelineItem } from '@/components/astro/content/Timeline.astro'
+import InfoCard from '@/components/astro/content/InfoCard.astro'
+import VideoPlayer from '@/components/astro/content/VideoPlayer.astro'
+
+const roadmapItems: TimelineItem[] = [
+  { title: 'Bloco 1 — Fundamentos', description: 'Conceitos de Gestão do Trabalho e Educação Permanente e os marcos legais que fundamentam a área', variant: 'purple' },
+  { title: 'Bloco 2 — Estruturação', description: 'O que é necessário para instituir a GTEP, modelo de portaria e níveis de implementação', variant: 'blue' },
+  { title: 'Bloco 3 — Arranjos Participativos', description: 'Mesa de Negociação do SUAS e Núcleo de Educação Permanente', variant: 'green' },
+  { title: 'Bloco 4 — Educação Permanente na Prática', description: 'Planejamento, percursos formativos, tipos de capacitação e formação e o Plano de Educação Permanente', variant: 'purple' },
+]
+---
+<section id="apresentacao" class="animate-on-scroll bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-6 md:p-16 print:shadow-none print:rounded-none">
+  <SectionHeader title="1. Apresentação" />
+
+  <div class="space-y-6 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>Este Guia de Implementação da <strong>Gestão do Trabalho e Educação Permanente (GTEP)</strong> tem como objetivo orientar gestores e equipes técnicas municipais na estruturação e no desenvolvimento da área no âmbito do Sistema Único de Assistência Social (SUAS), contribuindo para o fortalecimento da gestão e a qualificação dos serviços socioassistenciais.</p>
+    <p>Ao longo deste material, são apresentados os principais marcos legais e normativos que fundamentam a GTEP, os elementos necessários à sua institucionalização e os diferentes níveis de implementação, considerando as responsabilidades previstas adaptáveis às particularidades de cada município.</p>
+    <p>O Guia também aborda a importância dos arranjos democráticos e participativos, com destaque para a <strong>Mesa de Negociação do SUAS</strong> e o <strong>Núcleo de Educação Permanente</strong>, como espaços de diálogo, construção coletiva e valorização dos trabalhadores. Além disso, apresenta orientações para o planejamento da Educação Permanente, incluindo a elaboração e a estruturação do Plano de Educação Permanente, seus fundamentos político-pedagógicos, os percursos formativos e as modalidades de capacitação e formação.</p>
+    <p>Mais do que reunir orientações técnicas, este Guia busca apoiar a construção de estratégias que integrem a valorização dos trabalhadores, a melhoria das condições e dos processos de trabalho e o desenvolvimento contínuo de conhecimentos, habilidades e atitudes.</p>
+    <p>A implementação da GTEP exige planejamento, participação, recursos e compromisso institucional, reconhecendo que a qualificação do trabalho e dos profissionais é fundamental para o aprimoramento da gestão e para a garantia da proteção social à população.</p>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-6">Comece pelo vídeo</h3>
+  <VideoPlayer
+    src="/videos/gtep-no-suas.mp4"
+    poster="/images/posters/gtep-no-suas.jpg"
+    title="Gestão do Trabalho e Educação Permanente no SUAS"
+    duration="2 min 38 s"
+    supportLabel="Ler o texto de apoio: a GTEP e as responsabilidades de cada ente"
+  >
+    <p>A Gestão do Trabalho no SUAS está prevista nos normativos como área estratégica para a estruturação do trabalho institucional e a valorização profissional com o objetivo de <strong>modificar condições de trabalho e práticas profissionais inadequadas</strong> ao paradigma da Assistência Social como política pública de direito.</p>
+    <p>Enquanto área que prioriza a valorização do trabalhador e as adequadas condições e processos de trabalho, ela tira o peso individual dos trabalhadores para a implementação da política, e responsabiliza o órgão gestor para construir as estruturas e a cultura organizacional necessária ao trabalho cotidiano.</p>
+    <p>Também nos processos formativos, ao invés do trabalhador ser o único responsável por sua atualização e qualificação, é garantido pela política tempo, recursos e meios para que ele se desenvolva coletivamente, reflita e construa novas práticas profissionais.</p>
+    <p>Sem a Gestão do Trabalho e Educação Permanente o sistema fica permeável à cultura do voluntariado e da caridade que ainda persistem; à lógica filantrópica que sufoca as relações de trabalho e a autonomia técnica; e a concepções discriminatórias, tratando os usuários como "necessitados" ou subalternos, ao invés de sujeitos de direitos capazes de modificar sua própria realidade.</p>
+    <p>Enquanto a Gestão do Trabalho organiza as condições objetivas (quadro profissional, concursos, cargos e salários), a Educação Permanente desenvolve as capacidades e competências necessárias para que essa estrutura resulte em serviços de qualidade para o cidadão. Ela visa desenvolver capacidades específicas para a melhoria contínua da gestão, do provimento de serviços e benefícios socioassistenciais, e do controle social do SUAS.</p>
+    <p>A responsabilidade de implementar a <strong>Gestão do Trabalho</strong> e a <strong>Educação Permanente</strong> no SUAS é <strong>compartilhada entre os entes federados</strong> — União, Estados, Distrito Federal e Municípios. Por isso, deve ser instituída formalmente e implementada integralmente para a qualidade da oferta socioassistencial.</p>
+    <p><strong>União.</strong> Cabe à União a responsabilidade de coordenar a política nacional para a qualificação sistemática e contínua de recursos humanos. Deve instituir e coordenar a Rede Nacional de Capacitação e Educação Permanente do SUAS, o Núcleo Nacional de Educação Permanente e a Mesa Nacional de Negociação do SUAS. É responsável por realizar ações de capacitação (introdutória, atualização e supervisão técnica) e de formação em nível de aperfeiçoamento, especialização e mestrado.</p>
+    <p><strong>Estados e Distrito Federal.</strong> Devem constituir equipes de referência para oferecer cooperação técnica e assessoria aos municípios na organização da gestão do trabalho e educação permanente. De acordo com a NOB-RH, devem realizar concurso público e instituir planos de cargos, carreiras e salários, além de mesas de negociação como ferramenta de gestão do trabalho que visa democratizar as relações laborais e garantir que a valorização profissional seja fruto de um processo pactuado entre as partes envolvidas. Cabe a esses entes instituir e coordenar os Núcleos Estaduais e Distritais de Educação Permanente. Devem realizar capacitações e cursos de formação em níveis de aperfeiçoamento e especialização; instituir, por meio de arranjos formais existentes na legislação vigente, parcerias ou contratos com Instituições de Ensino; e definir normas, padrões e rotinas para participação dos trabalhadores nas ações de capacitação e aperfeiçoamento profissional.</p>
+    <p><strong>Municípios.</strong> Na organização local, compete à gestão municipal a criação de setores responsáveis pela gestão do trabalho e educação permanente e a elaboração de diagnósticos das necessidades locais de formação. Devem realizar concurso público; instituir planos de cargos, carreiras e salários; instituir mesas de negociação do SUAS; instituir e coordenar os Núcleos Municipais ou Loco-regionais de Educação Permanente.</p>
+    <p><strong>Todos os entes.</strong> Compartilham o dever de cofinanciar os planos de capacitação, garantir recursos financeiros e implementar sistemas de monitoramento e avaliação das ações realizadas; coordenar ações e cooperar para a implementação dos mecanismos institucionais, perspectiva político-pedagógica, percursos formativos e ações de formação e capacitação compreendidas no âmbito da PNEP. Também devem assegurar que os percursos formativos trilhados pelos trabalhadores sejam considerados para sua progressão funcional.</p>
+    <p><strong>Conselhos de Assistência Social.</strong> Os Conselhos (Nacional, Estaduais e Municipais) também desempenham um papel crucial, tendo a prerrogativa de deliberar, fiscalizar e avaliar a execução da política de gestão do trabalho e educação permanente em suas respectivas esferas.</p>
+    <p>Assim, a área instituída considera a complexidade da gestão sistêmica do SUAS, de forma descentralizada e participativa, que exige a organização do processo laboral e a adequação de saberes e competências, além de uma atualização constante dos profissionais para garantir a proteção social e o atendimento das necessidades da população.</p>
+  </VideoPlayer>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-6">Roteiro do Guia</h3>
+  <Timeline items={roadmapItems} class="mb-10" />
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-6">Para quem é este Guia</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <InfoCard title="Gestores" accent="blue">
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li>Secretários e dirigentes municipais de Assistência Social</li>
+        <li>Coordenadores da Gestão do SUAS</li>
+      </ul>
+    </InfoCard>
+    <InfoCard title="Equipes técnicas" accent="purple">
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li>Equipes de Gestão do Trabalho e Educação Permanente</li>
+        <li>Técnicos da gestão, da PSB e da PSE</li>
+      </ul>
+    </InfoCard>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import DocLinks from '@/components/astro/content/DocLinks.astro'
+import { marcosLegaisLinks } from '@/data/referencias'
+
+const marcos = [
+  { ano: '1993', sigla: 'LOAS', nome: 'Lei 8.742/93, alterada pela Lei 12.435/11' },
+  { ano: '2004', sigla: 'PNAS', nome: 'Política Nacional de Assistência Social' },
+  { ano: '2006', sigla: 'NOB-RH/SUAS', nome: 'Norma Operacional Básica de Recursos Humanos' },
+  { ano: '2012', sigla: 'NOB/SUAS', nome: 'Norma Operacional Básica do SUAS' },
+  { ano: '2013', sigla: 'PNEP/SUAS', nome: 'Resolução CNAS nº 04/2013' },
+]
+---
+<div id="marcos-legais" class="mb-4 animate-on-scroll">
+  <SectionHeader title="4. Marcos Legais" number="Bloco 1" accent="blue" />
+
+  <ol class="mb-10 grid grid-cols-2 md:grid-cols-5 gap-3" aria-label="Linha do tempo dos marcos legais">
+    {marcos.map((m) => (
+      <li class="rounded-xl border-t-4 border-institucional-blue bg-institucional-lightBlue p-3 text-center dark:bg-slate-900/40">
+        <span class="block text-2xl font-extrabold text-institucional-blue">{m.ano}</span>
+        <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">{m.sigla}</span>
+        <span class="block text-xs text-slate-600 dark:text-slate-400">{m.nome}</span>
+      </li>
+    ))}
+  </ol>
+
+  <dl class="space-y-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">LOAS (Lei 8.742/93, alterada pela Lei 12.435/11)</dt>
+      <dd class="mt-1">A Lei Orgânica da Assistência Social – LOAS (1993), quando estabelece a organização do SUAS, tem como um dos seus objetivos no Art. 6º, inc. V: "implementar a gestão do trabalho e a educação permanente na assistência social".</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">PNAS/2004</dt>
+      <dd class="mt-1">A Política Nacional de Assistência Social define as funções do trabalho social, a necessidade de capacitação dos trabalhadores e a elaboração de uma política de capacitação.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">NOB-RH/SUAS (2006)</dt>
+      <dd class="mt-1">A Norma Operacional Básica de Recursos Humanos do SUAS estabelece as bases para a estruturação da Gestão do Trabalho e da Educação Permanente, as competências dos entes federativos e seus órgãos gestores da Política, e define as equipes de referência para os serviços socioassistenciais.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">NOB/SUAS (2012)</dt>
+      <dd class="mt-1">
+        <p>A Norma Operacional Básica do SUAS estabelece a qualificação dos profissionais e a organização da gestão do trabalho como um dos pilares para garantir a efetividade e qualidade dos serviços de assistência social.</p>
+        <blockquote class="mt-3 border-l-4 border-institucional-blue bg-slate-50 p-4 text-sm italic dark:bg-slate-900/40">
+          <p><strong class="not-italic">Art. 109:</strong> "A gestão do trabalho no SUAS compreende o planejamento, a organização e a execução das ações relativas à valorização do trabalhador e à estruturação do processo de trabalho institucional, no âmbito da União, dos Estados, do Distrito Federal e dos Municípios."</p>
+          <p class="mt-2"><strong class="not-italic">Art. 111:</strong> "Cabe a cada ente federativo instituir ou designar, em sua estrutura administrativa, setor ou equipe responsável pela gestão do trabalho no âmbito do SUAS."</p>
+        </blockquote>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Resolução CNAS nº 04/2013</dt>
+      <dd class="mt-1">Institui a Política Nacional de Educação Permanente do SUAS (PNEP-SUAS). Institucionaliza, no âmbito do SUAS, a perspectiva político-pedagógica e a cultura da Educação Permanente, estabelecendo suas diretrizes e princípios, definindo os meios, mecanismos, instrumentos e arranjos institucionais necessários à sua operacionalização e efetivação, para a qualificação do provimento dos serviços socioassistenciais, da gestão e do controle social do SUAS, visando à emancipação dos trabalhadores e dos usuários do Sistema.</dd>
+    </div>
+  </dl>
+
+  <DocLinks heading="Acesse os normativos" items={marcosLegaisLinks} class="mt-8" />
+</div>

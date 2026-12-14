@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Material bruto (DOCX e MP4 originais)
+fontes/
+
+# Vídeos são servidos fora do git (ver README, seção Vídeos)
+public/videos/
+
+# Índice de busca copiado pelo postbuild
+public/pagefind/

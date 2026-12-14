@@ -1,0 +1,48 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+import VideoPlayer from '@/components/astro/content/VideoPlayer.astro'
+
+const naoE = [
+  { title: 'Mero treinamento técnico', text: 'Não se reduz à repetição de procedimentos e protocolos, habilidades motoras ou aplicação de manuais pré-definidos. A PNEP recusa abordagens pragmáticas que esvaziam o trabalho profissional de sua substância ética, crítica e política.' },
+  { title: 'Ensino tradicional ou simples transmissão de conteúdos', text: 'Não se confunde com a transmissão escolarizada e vertical de informações de quem "planeja" para quem "executa". Ela rejeita a divisão hierárquica entre quem pensa o trabalho e quem o opera na ponta.' },
+  { title: 'Sinônimo de Educação Continuada', text: 'Embora sejam complementares, a Educação Permanente difere da Educação Continuada. Enquanto a Educação Continuada se volta principalmente para o ensino formal e acadêmico (como cursos de pós-graduação escolarizados), a Educação Permanente pauta-se na problematização do próprio cotidiano e nas situações reais do processo de trabalho.' },
+  { title: 'Imposição vertical ("de cima para baixo")', text: 'Não se caracteriza por qualificações ou cursos cujos conteúdos são impostos de forma autoritária pela gestão, sem escuta e sem conexão com as demandas do território, das equipes e dos usuários.' },
+  { title: 'Conjunto de ações fragmentadas ou pontuais', text: 'Não se resume a eventos descontinuados, palestras isoladas ou "treinamentos" sem articulação com um plano global de qualificação e sem diagnóstico real das necessidades.' },
+  { title: 'Um processo neutro ou assistencialista', text: 'Não é neutra, é situada historicamente, promovendo o pensamento crítico, ético e profissional, e não serve para reproduzir práticas ultrapassadas de tutela ou caridade; pelo contrário, busca induzir o questionamento crítico para transformar práticas inadequadas e reconhecer o usuário como verdadeiro sujeito de direitos.' },
+]
+---
+<div id="o-que-e-ep" class="mb-4 animate-on-scroll">
+  <SectionHeader title="3. O que é e o que não é Educação Permanente" number="Bloco 1" accent="blue" />
+
+  <VideoPlayer
+    src="/videos/o-que-e-educacao-permanente.mp4"
+    poster="/images/posters/o-que-e-educacao-permanente.jpg"
+    title="O que é Educação Permanente no SUAS"
+    duration="8 min 10 s"
+    class="mb-8"
+  />
+
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>As ações de formação e capacitação da Educação Permanente destinam-se aos trabalhadores do SUAS com Ensino Fundamental, Médio e Superior que atuam na rede socioassistencial governamental e privada, independente do tipo de vínculo de trabalho e/ou tempo de serviço, assim como aos gestores e conselheiros em exercício de suas competências e responsabilidades.</p>
+    <p>A <strong>Educação Permanente</strong> está centrada nas demandas que surgem do trabalho, que são comuns ao coletivo, e estão ligadas a práticas institucionais e modos de fazer e operacionalizar a política.</p>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-2">O que a Educação Permanente NÃO é</h3>
+  <p class="mb-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">Na perspectiva da Política Nacional de Educação Permanente do SUAS (PNEP) e do debate teórico sobre o trabalho nas políticas sociais, a Educação Permanente <strong>não é</strong>:</p>
+  <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {naoE.map((item) => (
+      <li class="rounded-xl border border-red-200 bg-red-50/60 p-4 dark:border-red-900 dark:bg-red-950/30">
+        <p class="flex items-start gap-2 font-bold text-red-800 dark:text-red-300">
+          <svg class="mt-0.5 h-5 w-5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          {item.title}
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{item.text}</p>
+      </li>
+    ))}
+  </ul>
+
+  <AlertBox variant="success" title="Em resumo" class="mt-8">
+    <p>A Educação Permanente parte dos problemas reais do trabalho, é construída coletivamente e tem compromisso ético e político com a transformação das práticas. Os fundamentos dessa perspectiva estão detalhados em <a href="#planejamento-ep" class="underline font-medium">Planejamento da Educação Permanente</a>.</p>
+  </AlertBox>
+</div>

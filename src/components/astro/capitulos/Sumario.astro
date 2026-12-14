@@ -1,0 +1,40 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+
+const items = [
+  { href: '#apresentacao', label: '1. Apresentação' },
+  { href: '#introducao', label: '2. Introdução' },
+  { href: '#o-que-e-ep', label: '3. O que é e o que não é Educação Permanente' },
+  { href: '#marcos-legais', label: '4. Marcos Legais' },
+  { href: '#estruturar-gtep', label: '5. O que é necessário para estruturar a GTEP?' },
+  { href: '#modelo-normativa', label: '6. Modelo de Normativa' },
+  { href: '#niveis-implementacao', label: '7. Níveis de Implementação' },
+  { href: '#mesa-negociacao', label: '8. Mesa de Negociação do SUAS' },
+  { href: '#nucleo-ep', label: '9. Núcleo de Educação Permanente' },
+  { href: '#planejamento-ep', label: '10. Planejamento da Educação Permanente' },
+  { href: '#tipos-capacitacao', label: '11. Tipos de Capacitação e Formação' },
+  { href: '#plano-ep', label: '12. Plano de Educação Permanente' },
+  { href: '#consideracoes', label: '13. Considerações Finais' },
+  { href: '#faq', label: '14. Perguntas Frequentes' },
+  { href: '#contatos', label: '15. Contatos' },
+]
+---
+<section id="sumario" class="animate-slide-left bg-white dark:bg-slate-800 shadow-xl rounded-2xl p-12 md:p-16 print:shadow-none print:rounded-none">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <SectionHeader title="Sumário" />
+    </div>
+    <div class="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-slate-700 px-3 py-1.5 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>~40 min de leitura · 3 vídeos</span>
+    </div>
+  </div>
+  <div class="space-y-1 text-sm">
+    {items.map((item) => (
+      <a href={item.href} class="flex items-center justify-between py-2 px-4 rounded hover:bg-institucional-lightBlue dark:hover:bg-slate-700 transition group">
+        <span class="font-semibold text-slate-700 dark:text-slate-200 group-hover:text-institucional-blue dark:group-hover:text-institucional-blue">{item.label}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300 group-hover:text-institucional-blue"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    ))}
+  </div>
+</section>

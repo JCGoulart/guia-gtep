@@ -1,0 +1,133 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+import DocLinks from '@/components/astro/content/DocLinks.astro'
+import { planoConsultaLinks } from '@/data/referencias'
+
+const estrutura = [
+  'Identificação / expediente', 'Sumário', 'Introdução e fundamentação do Plano', 'Diagnóstico da rede socioassistencial',
+  'Levantamento das demandas de capacitação', 'Objetivos', 'Orçamento e financiamento', 'Definição das ações/metas de formação',
+  'Monitoramento e Avaliação', 'Considerações finais', 'Referências bibliográficas', 'Apêndice - se houver', 'Anexos',
+]
+---
+<div id="plano-ep" class="mb-4 animate-on-scroll">
+  <SectionHeader title="12. Plano de Educação Permanente" number="Bloco 4" accent="pink" />
+
+  <figure class="mb-8">
+    <img src="/images/ciclo-plano-ep.png" width="1205" height="676" loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white dark:border-slate-700" alt="Diagrama: o Plano Decenal da Assistência Social orienta todos os planos do SUAS e norteia o Pacto de Aprimoramento do SUAS, que estabelece metas para inclusão no Plano de Assistência Social. O Plano de Educação Permanente alimenta o Plano de Assistência Social, que se reflete no PPA (Plano Plurianual), na LDO (Lei de Diretrizes Orçamentárias) e na LOA (Lei Orçamentária Anual), integrando planejamento e orçamento." />
+    <figcaption class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">O Plano de Educação Permanente e sua relação com os demais instrumentos de planejamento e orçamento.</figcaption>
+  </figure>
+
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>O Plano de Educação Permanente deve ser um instrumento de gestão norteador para as ofertas de formação e capacitação, a partir das necessidades identificadas no território.</p>
+    <p>O planejamento no SUAS é um processo necessário para garantir que a oferta de serviços seja contínua, sistêmica e capaz de responder às dinâmicas da realidade social. No âmbito da Educação Permanente o plano dará institucionalidade e coerência às atividades a serem desenvolvidas.</p>
+    <p>Assim, este planejamento não deve ser feito de maneira isolada: deve estar relacionado com o Plano Municipal de Assistência, que, por sua vez, deve estar alinhado aos instrumentos orçamentários: PPA (plurianual), LDO (metas anuais) e LOA (execução financeira).</p>
+    <p>Sabemos que nem sempre é possível fazer essa articulação direta. Por isso, não é necessário esperar começar um novo ciclo para a construção do plano de educação permanente. A finalidade do documento pode ser a de responder a uma realidade de curto prazo, de 1 a 2 anos. O importante é ter um instrumento que define metas e prioridades e oriente o monitoramento e a avaliação, possibilitando também a transparência e diálogo democrático com os profissionais do SUAS - público-alvo das ações de educação permanente.</p>
+    <p>Caso não haja equipe da Educação Permanente designada que possa coordenar a construção do documento, pode-se constituir uma comissão temporária para este fim.</p>
+  </div>
+
+  <AlertBox variant="info" title="Plano de Educação Permanente" class="mt-6">
+    <ul class="list-disc pl-5 space-y-1 text-sm">
+      <li>Vigência de 4 anos - em acordo ao PPA.</li>
+      <li>Responsabilidade da Gestão Municipal a ser desenvolvida de forma coletiva e participativa com os trabalhadores.</li>
+      <li>Deve ser apreciado e aprovado pelo Conselho Municipal de Assistência Social.</li>
+      <li>Os núcleos de educação permanente devem auxiliar na construção, monitorar e avaliar a execução das ações propostas.</li>
+      <li>Alinhamento aos demais planos da assistência, contemplando as deliberações das conferências de assistência social.</li>
+    </ul>
+  </AlertBox>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Por onde começar?</h3>
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>A secretaria deve elaborar seu Plano de Educação Permanente, integrando-o ao Plano Municipal de Assistência Social (PMAS). Para assegurar a regularidade, é indispensável prever a alocação de recursos próprios no Fundo Municipal de Assistência Social (FMAS) e pactuar o uso das verbas de cofinanciamento estadual e federal para custear os cursos, materiais e a liberação dos profissionais.</p>
+    <p>Além dos cursos formais, a secretaria deve regulamentar normas e horários para a liberação dos trabalhadores e incentivar momentos periódicos de reflexão no próprio local de trabalho — como rodas de conversa, reuniões de estudo de casos, planejamentos coletivos e ciclos periódicos (mensais, bimestrais…) de debate. Isso transforma a prática diária em um espaço de aprendizagem significativa.</p>
+    <p>As secretarias devem estabelecer parcerias, contratos ou termos de cooperação com Instituições de Ensino Superior (IES), Institutos Federais e Escolas de Governo credenciadas. Essas instituições auxiliam na elaboração de matrizes pedagógicas, no suporte ao diagnóstico e na ministração das formações.</p>
+    <p><strong>Certificação.</strong> Para garantir a valorização do trabalhador, todas as ações formativas devem gerar certificação oficial. A PNEP indica que os percursos formativos concluídos pelos servidores devem ser obrigatoriamente registrados desde o ingresso no SUAS e considerados para a sua progressão funcional e de carreira.</p>
+    <p><strong>Monitoramento e Avaliação.</strong> A secretaria deve instituir mecanismos para acompanhar a execução dos cursos e avaliar se os conhecimentos adquiridos estão gerando mudanças reais na qualidade do atendimento prestado aos usuários e na garantia de seus direitos.</p>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Estrutura do Plano</h3>
+  <ol class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+    {estrutura.map((e, i) => (
+      <li class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/40">
+        <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-pink-600 text-xs font-bold text-white">{i + 1}</span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">{e}</span>
+      </li>
+    ))}
+  </ol>
+
+  <dl class="mt-8 space-y-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Fundamentação</dt>
+      <dd class="mt-1 space-y-2">
+        <p>Envolve o arcabouço normativo nacional e local em que o plano se baseia e está amparado. Deve-se destacar as diretrizes e a importância da Educação Permanente, conforme pautado nos normativos.</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>PNEP-SUAS</li>
+          <li>NOB-RH/SUAS</li>
+          <li>NOB/SUAS</li>
+          <li>Orientações técnicas para execução dos serviços, programas, projetos e benefícios</li>
+          <li>Legislações locais do município sobre o SUAS: leis, decretos, portarias</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Diagnóstico da rede socioassistencial</dt>
+      <dd class="mt-1 space-y-2">
+        <p>A caracterização dos trabalhadores e o território em que atuam, destacando os equipamentos, os serviços, programas e benefícios, além da situação dos vínculos trabalhistas e demais informações possíveis para a obtenção de um perfil mais próximo da realidade desse trabalhador.</p>
+        <p>Pode-se utilizar levantamentos já realizados, realizar consulta em Planos de Assistência Social, Censo SUAS, diagnósticos desenvolvidos pelas equipes da Vigilância Socioassistencial, CadÚnico, CADSUAS, IBGE, etc.</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Levantamento das demandas de capacitação</dt>
+      <dd class="mt-1 space-y-2">
+        <p>É a identificação das necessidades de formação e capacitação informadas pelos próprios profissionais, olhando para os problemas e questões que emergem dos processos de trabalho, bem como os conhecimentos, habilidades e atitudes necessários para a constituição de sua atuação profissional.</p>
+        <p>Devem ser empregadas estratégias como: visita aos equipamentos, rodas de conversa, oficinas, encontros, seminários, consulta pública, entrevistas. E utilizar instrumentos para coleta e análise dos dados, como questionários (Google Forms), técnicas de visualização, mapas mentais, quadros sintéticos, tabulação das respostas.</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Objetivos</dt>
+      <dd class="mt-1">O que se pretende atingir, determinando prioridades a partir do diagnóstico e levantamento de necessidades de capacitação.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Orçamento e financiamento</dt>
+      <dd class="mt-1">Quais recursos serão necessários e aplicados para o desenvolvimento das ações.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Definição das ações/metas de Educação Permanente</dt>
+      <dd class="mt-1 space-y-2">
+        <p>A partir dos percursos formativos (Gestão do SUAS, Provimento de Serviços e Benefícios Socioassistenciais, Controle Social), organizar as ofertas em eixos, tipos de formação e capacitação, carga horária, temas, público-alvo, formato presencial, online, híbrido.</p>
+        <p>Ao definir a metodologia adotada, modalidade e carga horária, é importante que se leve em conta os objetivos da formação e o perfil do público a quem se destina. As ações incluem: cursos, oficinas, capacitações, supervisão técnica, seminários, jornadas, encontros.</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Monitoramento e avaliação</dt>
+      <dd class="mt-1 space-y-2">
+        <p>No processo de monitoramento dos percursos formativos poderão ser destacados os seguintes aspectos: cumprimento de metas físicas e financeiras, incluindo o cumprimento de prazos para a realização das ações previstas no Plano; e acompanhamento da capacitação durante o período de execução dos percursos formativos, com aplicação de instrumental específico, considerando o cumprimento dos seus objetivos e metas, bem como o grau de satisfação dos participantes.</p>
+        <p>Também deve ser feita a avaliação do plano como um todo, pelo menos uma vez ao ano, com a participação dos seus construtores, para avaliarem as ações que já foram desenvolvidas, bem como as propostas no Plano que precisam ser redimensionadas.</p>
+      </dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Referências bibliográficas</dt>
+      <dd class="mt-1">É a relação de fontes citadas no documento.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Apêndice</dt>
+      <dd class="mt-1">Pode-se apresentar os instrumentos utilizados para coleta de dados, bem como os resultados.</dd>
+    </div>
+    <div>
+      <dt class="font-bold text-slate-800 dark:text-slate-200">Anexo</dt>
+      <dd class="mt-1">
+        <ul class="list-disc pl-6 space-y-1">
+          <li>Resolução de aprovação do CMAS;</li>
+          <li>Ata de reunião de consideração do Núcleo de Educação Permanente ou Resolução NEP.</li>
+        </ul>
+      </dd>
+    </div>
+  </dl>
+
+  <DocLinks heading="Para consultar" items={planoConsultaLinks} class="mt-8" />
+
+  {/* PENDENTE: o original traz "Consulte o passo a passo, por meio do nosso guia de criação do plano: LINK AQUI". Trocar pelo link quando o guia existir. */}
+  <AlertBox variant="info" title="Guia de criação do plano" class="mt-6">
+    <p class="text-sm">O passo a passo para a criação do Plano de Educação Permanente será publicado em um guia próprio. O link será incluído aqui assim que estiver disponível.</p>
+  </AlertBox>
+</div>

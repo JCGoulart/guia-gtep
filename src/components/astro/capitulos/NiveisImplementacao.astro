@@ -1,0 +1,50 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+import ChecklistGrid from '@/components/react/content/ChecklistGrid'
+import { niveisImplementacao } from '@/data/checklist'
+
+const cores = [
+  { border: 'border-l-slate-400', badge: 'bg-slate-500' },
+  { border: 'border-l-institucional-blue', badge: 'bg-institucional-blue' },
+  { border: 'border-l-cyan-500', badge: 'bg-cyan-600' },
+  { border: 'border-l-institucional-green', badge: 'bg-institucional-green' },
+]
+---
+<div id="niveis-implementacao" class="mb-4 animate-on-scroll">
+  <SectionHeader title="7. Níveis de Implementação" number="Bloco 2" subtitle="Identifique em que nível o município está e acompanhe as ações recomendadas" accent="green" />
+
+  <AlertBox variant="info" title="Como usar o checklist" class="mb-8">
+    <p class="text-sm">Em cada nível, marque as ações recomendadas que o município já realizou. As marcações ficam salvas apenas neste navegador e servem como autoavaliação da equipe.</p>
+  </AlertBox>
+
+  <div class="space-y-6">
+    {niveisImplementacao.map((n, i) => {
+      const c = cores[i % cores.length]
+      return (
+        <article class={`rounded-xl border border-l-4 border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800 md:p-6 ${c.border}`}>
+          <header class="flex items-start gap-3">
+            <span class={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-base font-bold text-white shadow-sm ${c.badge}`}>{n.nivel}</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">{n.titulo}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{n.descricao}</p>
+            </div>
+          </header>
+
+          <h4 class="mt-5 text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Objetivos</h4>
+          <ul class="mt-2 list-disc space-y-1 pl-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            {n.objetivos.map((o) => <li>{o}</li>)}
+          </ul>
+
+          <h4 class="mt-5 mb-2 text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ações recomendadas</h4>
+          <div class="no-print">
+            <ChecklistGrid client:visible items={n.acoes} storageKey={`gtep-checklist-${n.slug}`} />
+          </div>
+          <ul class="hidden print:block list-disc space-y-1 pl-6 text-sm leading-relaxed text-slate-700">
+            {n.acoes.map((a) => <li>{a.text}</li>)}
+          </ul>
+        </article>
+      )
+    })}
+  </div>
+</div>

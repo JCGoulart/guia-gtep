@@ -1,0 +1,19 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import FAQAccordion from '@/components/react/content/FAQAccordion'
+import { faqItems } from '@/data/faq'
+---
+<div id="faq" class="animate-on-scroll">
+  <SectionHeader title="14. Perguntas Frequentes" />
+  <div class="no-print">
+    <FAQAccordion client:visible items={faqItems} />
+  </div>
+  <dl class="hidden print:block space-y-4 text-sm">
+    {faqItems.map((f) => (
+      <div>
+        <dt class="font-bold">{f.question}</dt>
+        <dd class="mt-1">{f.answer}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

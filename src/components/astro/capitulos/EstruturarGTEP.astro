@@ -1,0 +1,57 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+
+const atividades = [
+  'Articular a criação e participar de mesas de negociação permanentes de diálogo entre gestores e trabalhadores.',
+  'Assessorar e articular junto ao órgão gestor a criação e a atualização do Plano de Cargos, Carreiras e Salários (PCCS) para os trabalhadores da área.',
+  'Defender condições adequadas de trabalho quanto ao espaço físico, material de consumo e permanente.',
+  'Utilizar o CADSUAS para o diagnóstico, planejamento e avaliação das condições de gestão do trabalho para a realização dos serviços socioassistenciais e seu controle social.',
+  'Colaborar para implementar normas e protocolos específicos, para garantir a qualidade de vida e segurança aos trabalhadores do SUAS na prestação dos serviços socioassistenciais.',
+  'Coordenar a construção do Plano de Educação Permanente.',
+  'Realizar o levantamento de necessidades de formação e capacitação dos trabalhadores.',
+  'Preparar cronogramas, agendas e calendários de capacitação, a organização logística dos eventos formativos, e o acompanhamento da execução das atividades.',
+  'Articular a implementação de normas, padrões e rotinas para liberação do trabalhador para participar de eventos de capacitação e aperfeiçoamento profissional.',
+  'Elaborar o desenho instrucional das formações.',
+  'Elaborar relatórios técnicos, a prestação de contas, a produção e sistematização de documentos administrativos e memória institucional.',
+  'Emitir notas técnicas e documentos orientadores destinados aos profissionais da rede socioassistencial.',
+  'Sistematizar e disseminar os conteúdos e conhecimentos produzidos.',
+  'Realizar o monitoramento e a avaliação das ações desenvolvidas.',
+]
+---
+<div id="estruturar-gtep" class="mb-4 animate-on-scroll">
+  <SectionHeader title="5. O que é necessário para estruturar a GTEP?" number="Bloco 2" accent="green" />
+
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>O município deve instituir <strong>Lei ou Decreto</strong> que descreva a estrutura administrativa do SUAS na secretaria de assistência social, garantindo a equipe de gestão do trabalho e educação permanente.</p>
+    <p>Já havendo a Lei do SUAS municipal, pode ser elaborada uma normativa complementar: Decreto ou Portaria.</p>
+    <p>A depender da estrutura local, a instituição pode ser de núcleo, coordenação, divisão...</p>
+  </div>
+
+  <AlertBox variant="warning" title="Atenção! Não confundir!" class="mt-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-lg bg-white/70 p-4 dark:bg-slate-900/40">
+        <p class="font-bold">Núcleo como estrutura administrativa</p>
+        <p class="mt-1 text-sm">Designada para a gestão da área.</p>
+      </div>
+      <div class="rounded-lg bg-white/70 p-4 dark:bg-slate-900/40">
+        <p class="font-bold">Núcleo de Educação Permanente</p>
+        <p class="mt-1 text-sm">Instância colegiada, democrática e participativa prevista na PNEP. Veja <a href="#nucleo-ep" class="underline font-medium">Núcleo de Educação Permanente</a>.</p>
+      </div>
+    </div>
+  </AlertBox>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Designar equipe responsável</h3>
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p><strong>Designar equipe responsável</strong>, com técnicos exclusivos ao trabalho. Dependendo do porte do município, a equipe pode ser composta de 2 ou mais profissionais.</p>
+    <p>As atividades da Gestão do Trabalho e Educação Permanente são amplas e variadas, envolvendo rotinas de planejamento, a elaboração de planos de trabalho, a coordenação e a execução das ações relativas à área.</p>
+  </div>
+  <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+    {atividades.map((a) => (
+      <li class="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/40">
+        <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-institucional-green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>{a}</span>
+      </li>
+    ))}
+  </ul>
+</div>

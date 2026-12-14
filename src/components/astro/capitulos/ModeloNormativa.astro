@@ -1,0 +1,79 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import AlertBox from '@/components/astro/content/AlertBox.astro'
+import DocLinks from '@/components/astro/content/DocLinks.astro'
+import { modelosNormativaLinks } from '@/data/referencias'
+
+const competencias = [
+  'elaborar quadro de necessidades de trabalhadores para a implementação do respectivo Plano Municipal de Assistência Social para a manutenção da estrutura gestora do SUAS, podendo obter apoio da vigilância socioassistencial neste levantamento;',
+  'assegurar a alimentação do CADSUAS de modo a viabilizar o diagnóstico, planejamento e avaliação das condições da área de gestão do trabalho para a realização dos serviços socioassistenciais e seu controle social;',
+  'construir plano de ingresso de trabalhadores e a substituição dos profissionais terceirizados;',
+  'orientar normas e protocolos específicos, para garantir a qualidade de vida e segurança aos trabalhadores do SUAS na prestação dos serviços socioassistenciais;',
+  'zelar pelas condições adequadas de trabalho quanto ao espaço físico, material de consumo e permanente;',
+  'apoiar a instituição de mesa de negociação do SUAS, entre trabalhadores e gestores;',
+  'assessorar o órgão gestor nos processos necessários à discussão e elaboração do Plano de Carreira, Cargos e Salários com encaminhamento ao Poder Legislativo;',
+  'coordenar e cooperar para a implementação dos mecanismos institucionais, perspectiva político-pedagógica, percursos formativos e ações de formação e capacitação compreendidas no âmbito da PNEP/SUAS;',
+  'pactuar e implantar normas, padrões e rotinas para a liberação dos trabalhadores para participar de capacitação e aperfeiçoamento profissional;',
+  'coordenar a construção do Plano de Educação Permanente de forma coletiva com as áreas responsáveis pela gestão dos serviços socioassistenciais e controle social do SUAS;',
+  'realizar o levantamento de necessidades de formação e capacitação dos trabalhadores e conselheiros da rede socioassistencial;',
+  'sistematizar e disseminar os conteúdos e conhecimentos produzidos para a rede socioassistencial;',
+  'realizar o monitoramento e a avaliação das ações de educação permanente desenvolvidas;',
+]
+const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII']
+---
+<div id="modelo-normativa" class="mb-4 animate-on-scroll">
+  <SectionHeader title="6. Modelo de Normativa" number="Bloco 2" accent="green" />
+
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>Publicar <strong>portaria ou decreto</strong> instituindo formalmente a área, vinculada ao órgão gestor da Assistência Social, com a definição de suas respectivas atribuições e competências.</p>
+  </div>
+
+  <AlertBox variant="info" title="E se a Vigilância Socioassistencial ainda não estiver institucionalizada?" class="mt-6">
+    <p>Poderá ser elaborada uma única normativa para instituir ambas as áreas, contemplando, em artigos específicos, as atribuições e competências de cada uma.</p>
+  </AlertBox>
+
+  <div class="mt-8 flex items-center justify-between gap-3">
+    <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200">Modelo de Portaria</h3>
+    <button id="copiar-portaria" type="button" class="no-print inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span id="copiar-portaria-label">Copiar texto</span>
+    </button>
+  </div>
+
+  <article id="portaria-modelo" class="mt-4 space-y-4 rounded-xl border border-slate-300 bg-slate-50 p-6 font-serif text-[0.95rem] leading-relaxed text-slate-800 dark:border-slate-600 dark:bg-slate-900/50 dark:text-slate-200 md:p-8">
+    <p class="text-center font-bold">Portaria Nº XXXX</p>
+    <p>O(A) SECRETÁRIO(A) MUNICIPAL DE ASSISTÊNCIA SOCIAL DE [NOME MUNICÍPIO], no uso de suas atribuições legais,</p>
+    <p>CONSIDERANDO a Lei Orgânica da Assistência Social (LOAS), Lei Federal nº 8.742, de 07 de dezembro de 1993, que estabelece os princípios e diretrizes do Sistema Único de Assistência Social (SUAS) e em seu Art. 6º inciso V estabelece como objetivo "implementar a gestão do trabalho e a educação permanente na assistência social";</p>
+    <p>CONSIDERANDO a Resolução nº 269, de 13 de dezembro de 2006, do CNAS, que aprova a Norma Operacional Básica de Recursos Humanos do Sistema Único de Assistência Social – NOB-RH/SUAS, que define as responsabilidades e atribuições dos municípios referente a gestão do trabalho e educação permanente;</p>
+    <p>CONSIDERANDO a Política Nacional de Educação Permanente no âmbito do Sistema Único de Assistência Social (PNEP/SUAS), aprovada pela Resolução CNAS nº 04, de 13 de março de 2013, que visa o processo de qualificação continuada dos(as) trabalhadores(as) do SUAS para o aprimoramento da qualidade dos serviços prestados à população;</p>
+    <p>CONSIDERANDO [citar os normativos próprios do município que disciplinam o SUAS, como Lei municipal do SUAS, ou outros que sejam pertinentes]</p>
+    <p class="font-bold">RESOLVE:</p>
+    <p>Art. 1º Instituir a área [ou coordenação/divisão/gerência] de Gestão do Trabalho e Educação Permanente do SUAS, no âmbito da [nome do órgão gestor responsável pela assistência social do município].</p>
+    <p>Art. 2º A Gestão do Trabalho e Educação Permanente do SUAS tem como finalidade o planejamento, a organização e execução das ações relativas à valorização do trabalhador da assistência social e à estruturação do processo de trabalho institucional, envolvendo os desenhos organizacionais, a educação permanente, desprecarização das condições de trabalho, avaliação de desempenho e adequação dos perfis profissionais às necessidades do SUAS.</p>
+    <p>Art. 3º Compete à Gestão do Trabalho e Educação Permanente:</p>
+    {competencias.map((c, i) => <p class="pl-6">{romanos[i]} - {c}</p>)}
+    <p>Art. 4º Esta portaria entra em vigor na data da sua publicação.</p>
+    <p class="pt-4">Assinaturas:</p>
+    <p>Nome<br />Secretário(a) de Assistência Social<br />Município de XXX</p>
+    <p>Data: XXX de XXX de XXX</p>
+  </article>
+
+  <DocLinks heading="Outros modelos" items={modelosNormativaLinks} class="mt-8" />
+</div>
+
+<script>
+  const btn = document.getElementById('copiar-portaria')
+  const label = document.getElementById('copiar-portaria-label')
+  const source = document.getElementById('portaria-modelo')
+  if (btn && label && source) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.innerText)
+        label.textContent = 'Copiado!'
+      } catch {
+        label.textContent = 'Selecione e copie manualmente'
+      }
+      setTimeout(() => { label.textContent = 'Copiar texto' }, 2500)
+    })
+  }
+</script>

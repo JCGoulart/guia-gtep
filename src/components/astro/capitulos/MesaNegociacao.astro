@@ -1,0 +1,76 @@
+---
+import SectionHeader from '@/components/astro/layout/SectionHeader.astro'
+import InfoCard from '@/components/astro/content/InfoCard.astro'
+import DocLinks from '@/components/astro/content/DocLinks.astro'
+import { modelosMesaLinks } from '@/data/referencias'
+
+const passos = [
+  { title: 'Definir o instrumento jurídico adequado.', text: 'A escolha entre lei, decreto, resolução ou outro ato normativo depende da legislação local, das competências da autoridade responsável e dos efeitos jurídicos pretendidos. Se a instituição da Mesa criar obrigações ou estruturas que exijam lei, um decreto não será suficiente para substituir a autorização legislativa necessária.' },
+  { title: 'Estabelecer a composição de forma objetiva.', text: 'É importante definir o número de representantes de cada segmento, os critérios de escolha, os mandatos, a suplência e a participação das representações dos trabalhadores da rede pública e privada.' },
+  { title: 'Preservar a autonomia das representações.', text: 'A escolha dos representantes dos trabalhadores deve respeitar a autonomia de suas organizações e prever procedimentos transparentes e legítimos.' },
+  { title: 'Diferenciar negociação e controle social.', text: 'A Mesa é um espaço de negociação da gestão do trabalho. Ela não substitui os Conselhos de Assistência Social nem assume suas competências deliberativas próprias.' },
+  { title: 'Detalhar o funcionamento no Regimento Interno.', text: 'O ato de instituição deve estabelecer as regras estruturantes; os procedimentos operacionais, como quórum, votação, apresentação de pautas e acompanhamento dos encaminhamentos, podem ser detalhados no regimento.' },
+]
+
+const requisitos = [
+  { title: 'Base de atuação', text: 'Ter em sua base de representação profissionais que atuam na política pública de assistência social.' },
+  { title: 'Defesa de direitos', text: 'Defender os direitos dos trabalhadores da Assistência Social e propor a defesa dos direitos sociais dos usuários do sistema.' },
+  { title: 'Formato organizacional', text: 'Possuir formato jurídico (sindicato, federação, conselho profissional, associação) ou estar estruturada em formato de fórum (municipal, estadual, regional ou nacional).' },
+  { title: 'Não patronal', text: 'Não ter representação patronal ou empresarial.' },
+  { title: 'Independência', text: 'A representação dos trabalhadores deve ser autônoma e distinta dos demais segmentos dos Conselhos de Assistência Social (gestores públicos e entidades).' },
+  { title: 'Veto a cargos de confiança', text: 'Profissionais que ocupem cargo de direção ou de confiança na gestão do SUAS não podem representar os trabalhadores, pois, pela natureza de suas funções, já representam os gestores públicos ou as entidades socioassistenciais.' },
+]
+---
+<div id="mesa-negociacao" class="mb-4 animate-on-scroll">
+  <SectionHeader title="8. Mesa de Negociação do SUAS" number="Bloco 3" subtitle="Arranjos democráticos e participativos — A" accent="cyan" />
+
+  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">A Mesa de Negociação no contexto do SUAS é um espaço institucional de diálogo e pactuação entre o governo (gestores) e os representantes dos trabalhadores da assistência social.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Principais características e funções</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <InfoCard title="Composição Paritária" accent="blue">
+      <p class="text-sm text-slate-600 dark:text-slate-400">A NOB-RH/SUAS orienta que os gestores nomeiem comissões paritárias — ou seja, com igual número de representantes do governo e dos trabalhadores — para compor essas mesas nas esferas municipal, estadual e federal.</p>
+    </InfoCard>
+    <InfoCard title="Discussão de Condições de Trabalho" accent="green">
+      <p class="text-sm text-slate-600 dark:text-slate-400">O objetivo central é discutir e elaborar os Planos de Carreira, Cargos e Salários (PCCS) e outras pautas relacionadas às condições de trabalho no sistema.</p>
+    </InfoCard>
+    <InfoCard title="Gestão Participativa" accent="purple">
+      <p class="text-sm text-slate-600 dark:text-slate-400">A existência da mesa de negociação reflete o esforço de superar modelos de gestão centralizados e verticais, promovendo um processo participativo onde os trabalhadores são protagonistas nas estratégias de organização técnica e ética do trabalho.</p>
+    </InfoCard>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Como instituir a Mesa de Negociação do SUAS</h3>
+  <ol class="space-y-3">
+    {passos.map((p, i) => (
+      <li class="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/40">
+        <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-cyan-600 text-sm font-bold text-white">{i + 1}</span>
+        <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"><strong class="text-slate-800 dark:text-slate-200">{p.title}</strong> {p.text}</p>
+      </li>
+    ))}
+  </ol>
+
+  <DocLinks heading="Modelos" items={modelosMesaLinks} class="mt-8" />
+
+  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-10 mb-4">Representatividade dos trabalhadores</h3>
+  <div class="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+    <p>A representatividade dos trabalhadores no SUAS refere-se ao reconhecimento e à legitimidade das organizações e instâncias que articulam, defendem e representam os direitos e interesses dos profissionais que atuam na Política de Assistência Social, assegurando sua participação autônoma no controle social.</p>
+    <p>A <strong>Resolução CNAS nº 133/2023</strong> reconhece a importância da participação das trabalhadoras e dos trabalhadores do SUAS nas instâncias de controle social, nos órgãos colegiados e nos processos conferenciais.</p>
+    <p>Caso não exista representação legalmente constituída no município ou estado, os Conselhos de Assistência Social (CAS) devem estimular a criação de fóruns de trabalhadores e apoiar os processos de eleição de seus representantes.</p>
+    <p>Conforme a <strong>Resolução CNAS nº 06/2015</strong>, a representatividade pode ser melhor compreendida a partir de alguns critérios e diretrizes. A normativa reconhece como legítimas diversas formas de organização, tais como:</p>
+    <ul class="list-disc pl-6 space-y-1">
+      <li>Sindicatos, federações, confederações e centrais sindicais.</li>
+      <li>Associações de trabalhadores.</li>
+      <li>Conselhos federais de profissões regulamentadas.</li>
+      <li>Fórum nacional e fóruns regionais, estaduais e municipais de trabalhadores.</li>
+    </ul>
+    <p>Para que uma organização seja considerada representativa dos trabalhadores do SUAS, ela deve cumprir os seguintes requisitos:</p>
+  </div>
+  <dl class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+    {requisitos.map((r) => (
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+        <dt class="font-bold text-slate-800 dark:text-slate-200">{r.title}</dt>
+        <dd class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{r.text}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
